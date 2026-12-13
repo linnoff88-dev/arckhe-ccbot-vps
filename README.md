@@ -1,7 +1,7 @@
 # inemaccbot-vps — o bot e os motores de vídeo direto na VPS, sem Docker
 
 Você manda um tema no Telegram e a sua VPS devolve o vídeo pronto. Este pacote instala o
-[`inemaccbot`](https://github.com/linnoff88-dev/inemaccbot) e os motores num servidor Linux comum, como serviços do
+[`inemaccbot`](https://github.com/linnoff88-dev/arckhe-ccbot) e os motores num servidor Linux comum, como serviços do
 sistema (systemd), usando a **assinatura** do Codex ou do Claude Code. Não há chave de API obrigatória.
 
 Prefere tudo dentro de um contêiner? Use o [`inemaccbot-vps-docker`](https://github.com/linnoff88-dev/arckhe-inemaccbot-vps-docker).
@@ -114,9 +114,9 @@ Três cuidados:
 - App do Google em modo "Teste" perde o login em 7 dias. Publique o app no Google Cloud.
 - O botão "Autenticar" do painel usa outro retorno: cadastre também `http://localhost:8090/api/auth/callback`.
 
-Detalhes e redes sociais: [README do yt-pub-x3](https://github.com/linnoff88-dev/yt-pub-x3#instalação-técnica). O
+Detalhes e redes sociais: [README do yt-pub-x3](https://github.com/linnoff88-dev/arckhe-yt-pub-x3//#instalação-técnica). O
 `/explicavideo` usa essa fila quando o canal pedido existe nela; senão tenta o `yt-pubx`, que tem
-[login próprio](https://github.com/linnoff88-dev/yt-pubx).
+[login próprio](https://github.com/linnoff88-dev/arckhe-yt-pubx).
 
 ## Comandos
 
