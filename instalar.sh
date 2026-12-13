@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Instala o inemaccbot e os motores direto na VPS, sem Docker. Pode rodar de novo: preserva .env, logins e filas.
-#   sudo ~inema/projetos/inemaccbot-vps/instalar.sh [--sem-iniciar]
-# Ferramentas ficam em /opt/inemaccbot-vps; em /usr/local/bin só entra o comando inema-vps; o Node do sistema não muda.
+#   sudo ~arckhe/projetos/arckhe-inemaccbot-vps/instalar.sh [--sem-iniciar]
+# Ferramentas ficam em /opt/inemaccbot-vps; em /usr/local/bin só entra o comando arckhe-vps; o Node do sistema não muda.
 set -euo pipefail
 NODE=22.21.1 CODEX=0.172.0 CLAUDE=2.1.337 HEYGEN=v0.13.0 PW="1.57.0 1.64.0"
 REPOS=(inemaccbot promoavatar explicavideos refazvideo rtex r7ex eventosextremospub finviral saudeviral
-       advviral futviral contaviral inema-design yt-pubx yt-pub-x3 cardshorts content2video)
+       advviral futviral contaviral arckhe-design yt-pubx yt-pub-x3 cardshorts content2video)
 erro() { echo "ERRO: $*" >&2; exit 1; }
 etapa() { printf '\n== %s\n' "$*"; }
 [ "$(id -u)" = 0 ] || erro 'rode com sudo.'
@@ -17,7 +17,7 @@ DONO="$(stat -c %U "$R")"; H="$(getent passwd "$DONO" | cut -d: -f6)"
 [ -d /run/systemd/system ] || erro 'esta máquina não usa systemd.'
 command -v apt-get >/dev/null || erro 'só Ubuntu 24.04+ ou Debian 13+.'
 dpkg --compare-versions "$(dpkg-query -W -f '${Version}' coreutils)" ge 9.3 || erro 'sistema antigo (coreutils < 9.3): use Ubuntu 24.04+ ou Debian 13+.'
-if ! "$R/inema" ocupado && [[ " $* " != *" --forcar "* ]]; then erro 'há trabalho em andamento. Espere terminar ou repita com --forcar.'; fi
+if ! "$R/arckhe" ocupado && [[ " $* " != *" --forcar "* ]]; then erro 'há trabalho em andamento. Espere terminar ou repita com --forcar.'; fi
 F=/opt/inemaccbot-vps; mkdir -p "$F"
 como() { runuser -u "$DONO" -- env -i HOME="$H" USER="$DONO" LANG=C.UTF-8 PATH="$F/venv/bin:$F/node/bin:/usr/bin:/bin" "$@"; }
 
@@ -65,15 +65,15 @@ done
 etapa '5/7 bot e motores'
 for r in "${REPOS[@]}"; do
   if [ -d "$P/$r" ]; then echo "preservado: $r"; continue; fi
-  como git clone -q --depth 1 "https://github.com/inematds/$r.git" "$P/$r"; echo "clonado: $r"
+  como git clone -q --depth 1 "https://github.com/linnoff88-dev/$r.git" "$P/$r"; echo "clonado: $r"
 done
 
 etapa '6/7 configuração'
-como mkdir -p "$H"/{.codex,.claude/skills,.heygen,.cache/inemaccbot,.config/inema,.config/yt-pubx,.config/yt-pub-x3,.local/state/inema-motores,.local/bin}
+como mkdir -p "$H"/{.codex,.claude/skills,.heygen,.cache/inemaccbot,.config/arckhe,.config/yt-pubx,.config/yt-pub-x3,.local/state/arckhe-motores,.local/bin}
 novo() { [ -e "$2" ] || { como cp "$1" "$2"; chmod 600 "$2"; echo "criado: $2"; }; }
 novo "$R/exemplos/caixa.env" "$R/.env"
-novo "$R/exemplos/modelos.env" "$H/.config/inema/modelos.env"
-[ -e "$H/.config/inema/.env" ] || { como touch "$H/.config/inema/.env"; chmod 600 "$H/.config/inema/.env"; }
+novo "$R/exemplos/modelos.env" "$H/.config/arckhe/modelos.env"
+[ -e "$H/.config/arckhe/.env" ] || { como touch "$H/.config/arckhe/.env"; chmod 600 "$H/.config/arckhe/.env"; }
 if [ ! -e "$P/inemaccbot/.env" ]; then
   novo "$R/exemplos/bot.env" "$P/inemaccbot/.env"
   sed -i "s|@HOME@|$H|g" "$P/inemaccbot/.env"; chown "$DONO:" "$P/inemaccbot/.env"
@@ -90,15 +90,15 @@ como ln -sfn "$R/libexec/claude" "$H/.npm-global/bin/claude"
 como ln -sfn "$R/libexec/claude" "$H/.local/bin/claude"
 # efeitos sonoros do explicavideo, sintetizados aqui; a trilha é a do cardshorts
 if ! ls "$P"/biblioteca-sons/sfx/*.wav >/dev/null 2>&1; then
-  como mkdir -p "$P/biblioteca-sons/sfx"; como "$F/venv/bin/python3" "$R/libexec/inema-efeitos" "$P/biblioteca-sons/sfx"
+  como mkdir -p "$P/biblioteca-sons/sfx"; como "$F/venv/bin/python3" "$R/libexec/arckhe-efeitos" "$P/biblioteca-sons/sfx"
 fi
 # content2video: o vídeo de encerramento fica fora do git dele; sem o arquivo, o render falha no fim, com o roteiro já feito
-C="$P/content2video/output/content2video/inema-club-cta/renders"; como mkdir -p "$C"
-for a in inema-club-cta.mp4 inema-club-cta-16x9.mp4; do [ -s "$C/$a" ] || como cp "$R/recursos/content2video/$a" "$C/$a"; done
-ln -sfn "$R/inema" /usr/local/bin/inema-vps
+C="$P/content2video/output/content2video/arckhe-club-cta/renders"; como mkdir -p "$C"
+for a in arckhe-club-cta.mp4 arckhe-club-cta-16x9.mp4; do [ -s "$C/$a" ] || como cp "$R/recursos/content2video/$a" "$C/$a"; done
+ln -sfn "$R/arckhe" /usr/local/bin/arckhe-vps
 
 etapa '7/7 serviços'
 # a instalação leva minutos: confere de novo antes de religar
-if ! "$R/inema" ocupado && [[ " $* " != *" --forcar "* ]]; then erro 'entrou trabalho durante a instalação. Quando terminar, rode: sudo inema-vps aplicar'; fi
-if [ "$INICIAR" = 1 ]; then "$R/inema" aplicar --forcar; else "$R/inema" aplicar --forcar --sem-iniciar; fi
-"$R/inema" diagnostico
+if ! "$R/arckhe" ocupado && [[ " $* " != *" --forcar "* ]]; then erro 'entrou trabalho durante a instalação. Quando terminar, rode: sudo arckhe-vps aplicar'; fi
+if [ "$INICIAR" = 1 ]; then "$R/arckhe" aplicar --forcar; else "$R/arckhe" aplicar --forcar --sem-iniciar; fi
+"$R/arckhe" diagnostico

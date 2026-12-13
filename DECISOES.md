@@ -6,9 +6,9 @@
 | 12/12/2026 | Repo novo `inemaccbot-vps`: o bot e os motores direto na VPS, **sem Docker**, com systemd | dono |
 | 12/12/2026 | O nome é `inemaccbot-vps`. O redirecionamento antigo do GitHub para `inemaccbot-vps-docker` deixa de valer; o README aponta para a versão Docker | dono |
 | 12/12/2026 | A referência é o pacote `inemaccbot-vps-docker` (já no padrão da VPS), não a máquina de origem | dono |
-| 12/12/2026 | Sem nome de pessoa e sem a pasta `wifi`; dados gerais em `~/.config/inema` | dono |
+| 12/12/2026 | Sem nome de pessoa e sem a pasta `wifi`; dados gerais em `~/.config/arckhe` | dono |
 | 12/12/2026 | Não corrigir os motores na origem: resolver no pacote, por configuração | dono |
-| 12/12/2026 | Publicar no portal e nos grupos INEMA.VIBE e INEMA.AGENTES , depois de teste, revisor e guia no ar; inclui criar o remoto | dono |
+| 12/12/2026 | Publicar no portal e nos grupos ARCKHÉ AI.VIBE e ARCKHÉ AI.AGENTES , depois de teste, revisor e guia no ar; inclui criar o remoto | dono |
 | 12/12/2026 | Listar no pacote quais comandos do bot ficam de fora  | dono |
 | 07/12/2026 | O bot continua um só: o pacote clona o `inemaccbot`, sem cópia do código | dono |
 | 07/12/2026 | Sem Whisper local na VPS (memória); transcrição Groq na porta 7871 | dono |
@@ -18,7 +18,7 @@
 - Serviços **de sistema** com `User=<usuário da caixa>`, não `systemctl --user`.
 - Os bind-mounts do `compose.yaml` viram `BindReadOnlyPaths=` na unidade: os substitutos entram por cima dos motores
   só dentro do serviço, os clones continuam limpos e o `git pull --ff-only` funciona.
-- Horários: systemd timers no lugar do supercronic, todos passando pelo porteiro `inema-timer` (`MOTORES_TIMERS`).
+- Horários: systemd timers no lugar do supercronic, todos passando pelo porteiro `arckhe-timer` (`MOTORES_TIMERS`).
 - Caminho fixo nos motores se resolve por variável (`HYPERFRAMES_BROWSER_PATH`, `GPU_FILA`, `R7X_GPU_FILA`) e, nos
   `ia.yaml`, na conversão que já existe (`arquivo_chaves`, `codex_home`).
 
@@ -29,7 +29,7 @@ Remoto no GitHub só depois disso.
 
 ## Requisitos achados na leitura do código (12/12/2026)
 
-1. **Um ambiente só para tudo**: o mesmo drop-in (binds, variáveis, PATH, slice) vale para o bot, para `inema-timer@.service`
+1. **Um ambiente só para tudo**: o mesmo drop-in (binds, variáveis, PATH, slice) vale para o bot, para `arckhe-timer@.service`
    e para o comando de execução manual. Timer é outra unidade, com outro namespace: sem o drop-in, perde os substitutos.
 2. **`systemd-run` e `claude` da caixa** ficam numa pasta privada (`libexec/`) que só entra no PATH das unidades. Nunca em
    `/usr/local/bin`: numa VPS real quebrariam o sistema. Os motores chamam `systemd-run --user` (explicavideos `bot/avatar.sh:77`,
@@ -46,7 +46,7 @@ Remoto no GitHub só depois disso.
    `eventosextremospub/auto/metritds.sh:47` chama a fila sem guarda e publica em conta privada: declarar sem suporte.
 8. **Gravar no `.env` do bot**: `HEYGEN_ENV_PATH` e `V3_SCRIPTS_DIR` (o padrão do código é a pasta `wifi`).
 9. **Vêm de fora dos clones públicos** (a sincronização das caixas atuais copia): `radar-viral`, `biblioteca-sons`,
-   `inema-traduz` e a skill `reel-edita-inema`. A instalação nova precisa dizer o que falta e o que deixa de funcionar.
+   `arckhe-traduz` e a skill `reel-edita-arckhe`. A instalação nova precisa dizer o que falta e o que deixa de funcionar.
 10. **Guarda antes de cada commit**: nenhum nome/home de pessoa nos arquivos, e `wifi` só nesta página.
 
 Teste: contêiner Ubuntu 24.04 com systemd como máquina limpa (só arm64 aqui; a VPS é x86). Sem token real e com horários

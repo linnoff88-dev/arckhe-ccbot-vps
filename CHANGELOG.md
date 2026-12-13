@@ -13,7 +13,7 @@ Versão em `VERSION`, formato `X.XX.YY`.
   traz), a transcrição real no Groq, VPS x86-64 e o pedido completo pelo Telegram.
 
 ## 0.1.0 — 12/12/2026
-- Primeira versão: `instalar.sh`, comando `inema`, gerador de unidades systemd (`libexec/inema-gerar`) e substitutos
+- Primeira versão: `instalar.sh`, comando `arckhe`, gerador de unidades systemd (`libexec/arckhe-gerar`) e substitutos
   para o que a VPS não tem. Base: `inemaccbot-vps-docker` 1.2.4.
 - **Testado** num Ubuntu 24.04 limpo (contêiner com systemd, arm64, teto de 8 GB):
   - `instalar.sh` do zero: saída 0 na primeira tentativa, 15 projetos clonados, 20 substituições, nenhum clone alterado;

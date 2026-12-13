@@ -1,22 +1,22 @@
 # inemaccbot-vps — el bot y los motores de video directamente en la VPS, sin Docker
 
 Tú mandas un tema por Telegram y tu VPS te devuelve el video listo. Este paquete instala
-[`inemaccbot`](https://github.com/inematds/inemaccbot) y los motores en un servidor Linux común, como servicios del
+[`inemaccbot`](https://github.com/linnoff88-dev/inemaccbot) y los motores en un servidor Linux común, como servicios del
 sistema (systemd), con la **suscripción** de Codex o Claude Code. No hay ninguna clave de API obligatoria.
 
-¿Prefieres tener todo en un contenedor? Usa [`inemaccbot-vps-docker`](https://github.com/inematds/inemaccbot-vps-docker).
+¿Prefieres tener todo en un contenedor? Usa [`inemaccbot-vps-docker`](https://github.com/linnoff88-dev/arckhe-inemaccbot-vps-docker).
 
 | | Este repositorio (sin Docker) | `inemaccbot-vps-docker` |
 |---|---|---|
 | Cómo funciona | servicios de systemd | un contenedor |
 | Dónde están las herramientas | `/opt/inemaccbot-vps` | dentro de la imagen |
 | Más de una instalación en la misma máquina | no | sí |
-| Cómo actualizar | `sudo inema-vps atualizar` | `git pull` y una imagen nueva |
+| Cómo actualizar | `sudo arckhe-vps atualizar` | `git pull` y una imagen nueva |
 | Ideal para | una VPS dedicada a esto | una VPS compartida con otros sistemas |
 
-📖 Guía para principiantes (PT/EN/ES): https://inematds.github.io/inemaccbot-vps/guia/es/
+📖 Guía para principiantes (PT/EN/ES): https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/es/
 
-![inemaccbot en la VPS, sin Docker](guia/assets/banner-es.jpg)
+![inemaccbot en la VPS, sin Docker](capa/capa.png)
 
 [Português](README.md) · [English](README.en.md)
 
@@ -38,23 +38,23 @@ Quién hace cada paso: 🧠 tú · ⚙️ script.
 1. 🧠 **Crea el usuario y clona el repositorio.** Los motores usan `~/projetos`, así que la carpeta es fija.
    ```bash
    sudo apt-get update && sudo apt-get install -y git
-   sudo useradd -m -s /bin/bash inema
-   sudo -iu inema git clone https://github.com/inematds/inemaccbot-vps.git projetos/inemaccbot-vps
+   sudo useradd -m -s /bin/bash arckhe
+   sudo -iu arckhe git clone https://github.com/linnoff88-dev/arckhe-inemaccbot-vps.git projetos/inemaccbot-vps
    ```
 2. ⚙️ **Instala.** El script descarga las herramientas, el navegador, el bot y los motores. La publicación, el avatar, la voz y las tareas programadas quedan desactivados al inicio.
    ```bash
-   sudo ~inema/projetos/inemaccbot-vps/instalar.sh
+   sudo ~arckhe/projetos/arckhe-inemaccbot-vps/instalar.sh
    ```
-   Al terminar, crea el comando `inema-vps`, que se usa en los pasos siguientes. Los demás usuarios no tienen acceso a la carpeta del usuario `inema`,
+   Al terminar, crea el comando `arckhe-vps`, que se usa en los pasos siguientes. Los demás usuarios no tienen acceso a la carpeta del usuario `arckhe`,
    por eso aquí todo se ejecuta con `sudo`.
 3. 🧠 **Inicia sesión en Codex** (se abre una dirección y aparece un código).
    ```bash
-   sudo inema-vps exec codex login --device-auth
+   sudo arckhe-vps exec codex login --device-auth
    ```
 4. 🧠 **Pon el token del bot** en la línea `BOT_TOKEN=` y aplica el cambio.
    ```bash
-   sudo nano ~inema/projetos/inemaccbot/.env
-   sudo inema-vps aplicar
+   sudo nano ~arckhe/projetos/inemaccbot/.env
+   sudo arckhe-vps aplicar
    ```
 5. 🧠 **Vincula el bot.** Mándale `/ping`. El primer chat que le escriba queda como propietario, así que hazlo enseguida.
 6. 🧠 **Abre el enlace de los videos en tus dispositivos.** El servidor de videos solo escucha en `127.0.0.1`. Con
@@ -64,29 +64,29 @@ Quién hace cada paso: 🧠 tú · ⚙️ script.
    sudo tailscale serve --bg --tcp 8202 tcp://127.0.0.1:8202
    tailscale status --self          # el nombre del servidor en tu red
    ```
-   Pon `PUBLICO_URLS=http://<nombre-del-servidor>:8202` en el mismo `.env` del bot y ejecuta `sudo inema-vps aplicar`.
+   Pon `PUBLICO_URLS=http://<nombre-del-servidor>:8202` en el mismo `.env` del bot y ejecuta `sudo arckhe-vps aplicar`.
 7. 🧠 **Activa lo demás, una función a la vez** (sección [Activa cada función](#activa-cada-función)). Después de cada cambio,
-   ejecuta `sudo inema-vps aplicar` y `sudo inema-vps diagnostico`.
+   ejecuta `sudo arckhe-vps aplicar` y `sudo arckhe-vps diagnostico`.
 8. ⚙️ **Actualiza** cuando quieras.
    ```bash
-   sudo inema-vps atualizar            # paquete y bot
-   sudo inema-vps atualizar --motores  # y los motores
+   sudo arckhe-vps atualizar            # paquete y bot
+   sudo arckhe-vps atualizar --motores  # y los motores
    ```
 
-Puedes volver a ejecutar `sudo ~inema/projetos/inemaccbot-vps/instalar.sh`. Conserva los archivos `.env`, las sesiones y las colas.
+Puedes volver a ejecutar `sudo ~arckhe/projetos/arckhe-inemaccbot-vps/instalar.sh`. Conserva los archivos `.env`, las sesiones y las colas.
 
 ## Activa cada función
 
-La configuración está en `~inema/projetos/inemaccbot-vps/.env` (`sudo nano`) y las claves están en `~inema/.config/inema/.env`.
+La configuración está en `~arckhe/projetos/arckhe-inemaccbot-vps/.env` (`sudo nano`) y las claves están en `~arckhe/.config/arckhe/.env`.
 
 | Función | Qué hacer | ¿Tiene costo? |
 |---|---|---|
-| **Avatar con la suscripción de HeyGen** | `sudo inema-vps exec heygen auth login --device`. En el `.env`, configura `HEYGEN_VIA=creditos`, `HEYGEN_AVATAR_ID=` y `HEYGEN_VOICE_ID=` (en HeyGen, abre el avatar y la voz y copia sus ID) | consume créditos del plan por cada video |
-| **Imagen con narración, sin HeyGen** | pon la imagen en `~inema/.config/inema/avatar.png`. En el `.env`, configura `HEYGEN_VIA=imagem` y `VOZ_ATIVA=1` | no (voz de Edge) |
+| **Avatar con la suscripción de HeyGen** | `sudo arckhe-vps exec heygen auth login --device`. En el `.env`, configura `HEYGEN_VIA=creditos`, `HEYGEN_AVATAR_ID=` y `HEYGEN_VOICE_ID=` (en HeyGen, abre el avatar y la voz y copia sus ID) | consume créditos del plan por cada video |
+| **Imagen con narración, sin HeyGen** | pon la imagen en `~arckhe/.config/arckhe/avatar.png`. En el `.env`, configura `HEYGEN_VIA=imagem` y `VOZ_ATIVA=1` | no (voz de Edge) |
 | **Transcripción** (los comandos de video la necesitan) | `GROQ_API_KEY=` en el archivo de claves y `WHISPER_GROQ=1` en el `.env` | Groq cobra por uso |
 | **Producción de `/rtex` y `/r7ex`** | `MOTORES_TIMERS=producao` | usa el avatar |
 | **Cola y panel de YouTube** | `X3=1` y `X3_PAINEL_SENHA=` (16 caracteres o más). Luego configura el canal e inicia sesión como se indica [abajo](#canal-e-inicio-de-sesión-de-youtube) | con `X3_PUBLICAR=1`, publica |
-| **Claude en lugar de Codex** | `sudo inema-vps exec claude-real setup-token`. En el `.env`, configura `CLAUDE_CODE_OAUTH_TOKEN=` y `CAIXA_MOTOR=claude` | sujeto al límite de tu suscripción |
+| **Claude en lugar de Codex** | `sudo arckhe-vps exec claude-real setup-token`. En el `.env`, configura `CLAUDE_CODE_OAUTH_TOKEN=` y `CAIXA_MOTOR=claude` | sujeto al límite de tu suscripción |
 
 ### Canal e inicio de sesión de YouTube
 
@@ -94,11 +94,11 @@ Necesitas un proyecto propio en Google Cloud con la YouTube Data API y un client
 acepte la redirección a `http://localhost:8888`. Cambia `meucanal` por el nombre del canal:
 
 ```bash
-X=~inema/projetos/yt-pub-x3; C=~inema/.config/yt-pub-x3/meucanal
-sudo -u inema cp $X/canais/_exemplo.yaml $X/canais/meucanal.yaml
-sudo nano $X/canais/meucanal.yaml   # config_dir: /home/inema/.config/yt-pub-x3/meucanal  y  ativo: true
-sudo -u inema mkdir -p -m 700 $C
-sudo -u inema install -m 600 /dev/null $C/.env
+X=~arckhe/projetos/yt-pub-x3; C=~arckhe/.config/yt-pub-x3/meucanal
+sudo -u arckhe cp $X/canais/_exemplo.yaml $X/canais/meucanal.yaml
+sudo nano $X/canais/meucanal.yaml   # config_dir: /home/arckhe/.config/yt-pub-x3/meucanal  y  ativo: true
+sudo -u arckhe mkdir -p -m 700 $C
+sudo -u arckhe install -m 600 /dev/null $C/.env
 sudo nano $C/.env                                 # CLIENT_ID=, CLIENT_SECRET= y API_KEY=
 ```
 
@@ -106,7 +106,7 @@ El inicio de sesión redirige al puerto 8888 **del servidor**. En tu computadora
 `ssh -L 8888:localhost:8888 <usuario>@<servidor>`. En esa misma ventana:
 
 ```bash
-sudo inema-vps exec env GWS_CONFIG_DIR=/home/inema/.config/yt-pub-x3/meucanal python3 /home/inema/projetos/yt-pub-x3/scripts/yt-auth
+sudo arckhe-vps exec env GWS_CONFIG_DIR=/home/arckhe/.config/yt-pub-x3/meucanal python3 /home/arckhe/projetos/yt-pub-x3/scripts/yt-auth
 ```
 
 Ten en cuenta tres cosas:
@@ -115,26 +115,26 @@ Ten en cuenta tres cosas:
 - Si la app de Google está en modo «Prueba», la sesión caduca a los 7 días. Publica la app en Google Cloud.
 - El botón «Autenticar» del panel usa otra dirección de redirección. Registra también `http://localhost:8090/api/auth/callback`.
 
-Consulta los detalles y las redes sociales en el [README de yt-pub-x3](https://github.com/inematds/yt-pub-x3#instalação-técnica).
+Consulta los detalles y las redes sociales en el [README de yt-pub-x3](https://github.com/linnoff88-dev/yt-pub-x3#instalação-técnica).
 `/explicavideo` usa esa cola si el canal solicitado existe en ella. Si no, intenta usar `yt-pubx`, que tiene su propio
-[inicio de sesión](https://github.com/inematds/yt-pubx).
+[inicio de sesión](https://github.com/linnoff88-dev/yt-pubx).
 
 ## Comandos
 
 | Comando | Qué hace |
 |---|---|
-| `sudo inema-vps diagnostico` | muestra qué está funcionando y qué falta, sin revelar secretos |
-| `sudo inema-vps aplicar` | vuelve a generar los servicios a partir del `.env` y los reinicia. Se niega a ejecutar si hay un video en proceso (`--forcar` omite esa comprobación) |
-| `sudo inema-vps atualizar` | descarga la versión nueva y la aplica |
-| `sudo inema-vps exec <comando>` | ejecuta un comando en el mismo entorno que los servicios |
-| `sudo inema-vps log 200` | muestra las últimas líneas de todos los servicios |
-| `sudo inema-vps parar` | detiene todo (también se niega a ejecutar si hay un video en proceso) |
+| `sudo arckhe-vps diagnostico` | muestra qué está funcionando y qué falta, sin revelar secretos |
+| `sudo arckhe-vps aplicar` | vuelve a generar los servicios a partir del `.env` y los reinicia. Se niega a ejecutar si hay un video en proceso (`--forcar` omite esa comprobación) |
+| `sudo arckhe-vps atualizar` | descarga la versión nueva y la aplica |
+| `sudo arckhe-vps exec <comando>` | ejecuta un comando en el mismo entorno que los servicios |
+| `sudo arckhe-vps log 200` | muestra las últimas líneas de todos los servicios |
+| `sudo arckhe-vps parar` | detiene todo (también se niega a ejecutar si hay un video en proceso) |
 
 ## Qué incluye
 
 | Comando del bot | Qué hace | Qué necesita |
 |---|---|---|
-| `/promoavatar <frase>` | convierte una frase en textos para varios públicos. Para editar el reel, requiere la skill `reel-edita-inema`, que no viene incluida | HeyGen |
+| `/promoavatar <frase>` | convierte una frase en textos para varios públicos. Para editar el reel, requiere la skill `reel-edita-arckhe`, que no viene incluida | HeyGen |
 | `/explicavideo <assunto>` | crea un video explicativo con avatar | HeyGen y transcripción |
 | `/rtex <tema>` | crea un reel 9:16 por partes, con una pregunta para pedir opinión | HeyGen, transcripción y horario `producao` |
 | `/r7ex <tema>` | crea un reel 9:16 en 7 etapas | HeyGen, transcripción y horario `producao` |
@@ -155,15 +155,15 @@ Estos comandos existen en el bot, pero **no aparecen en esta instalación**:
 | Comando | Por qué no se incluye |
 |---|---|
 | `/dublar` | usa inemavox, que necesita una tarjeta gráfica |
-| `/explicativo`, `/curso`, `/demo`, `/reel`, `/reelpromo`, `/reelinematds` | dependen de skills que no vienen en los repositorios públicos clonados |
+| `/explicativo`, `/curso`, `/demo`, `/reel`, `/reelpromo`, `/reellinnoff88-dev` | dependen de skills que no vienen en los repositorios públicos clonados |
 | `/historia`, `/imagem` | usan la API de Agnes y sus propias skills |
 | `/analisevideo` | usa la API de Gemini |
 | `/otimizevideo` | su repositorio aún no se ha integrado a este paquete |
 | `/promoavatar3`, `/musicavideo`, `/rtexjp` | dependen de imágenes, voz o música generadas con una tarjeta gráfica |
 
-Tampoco se incluyen `radar-viral` (envío de nichos a la cola), las pistas propias de INEMA (`/explicavideo` usa la de
-`cardshorts` y los efectos se generan durante la instalación), `inema-traduz` (versiones en
-inglés y español) ni la skill `reel-edita-inema` (edición del reel de promoavatar). `sudo inema-vps diagnostico` te avisa.
+Tampoco se incluyen `radar-viral` (envío de nichos a la cola), las pistas propias de ARCKHÉ AI (`/explicavideo` usa la de
+`cardshorts` y los efectos se generan durante la instalación), `arckhe-traduz` (versiones en
+inglés y español) ni la skill `reel-edita-arckhe` (edición del reel de promoavatar). `sudo arckhe-vps diagnostico` te avisa.
 No se admite el envío de una copia del video del clima a TikTok (`metritds.sh`).
 
 ## Cómo funciona
@@ -175,9 +175,9 @@ No se admite el envío de una copia del video del clima a TikTok (`metritds.sh`)
 - **Puertos cerrados.** Los puertos 8202 (videos), 8090 (panel) y 7871 (transcripción) solo escuchan en `127.0.0.1`. Para acceder desde fuera, usa
   `tailscale serve` o un túnel SSH.
 - **Entrega.** El video de `/rtex`, `/r7ex` y `/explicavideo` llega al chat del propietario a través del bot de esta instalación.
-- **Un renderizado a la vez** en los videos con avatar, mediante la cola `libexec/inema-vaga`. `/content2video` solo usa la cola del bot.
-- **Secretos.** Se guardan en `~/.config/inema/.env`, en el `.env` de esta carpeta y en el del bot, todos con permisos 600 y fuera de git.
+- **Un renderizado a la vez** en los videos con avatar, mediante la cola `libexec/arckhe-vaga`. `/content2video` solo usa la cola del bot.
+- **Secretos.** Se guardan en `~/.config/arckhe/.env`, en el `.env` de esta carpeta y en el del bot, todos con permisos 600 y fuera de git.
 
 Reconstruir o adaptar: [`PLAYBOOK.md`](PLAYBOOK.md) · Decisiones: [`DECISOES.md`](DECISOES.md) · Versiones: [`CHANGELOG.md`](CHANGELOG.md) · Fallas: [`FALHAS.md`](FALHAS.md)
 
-Licencia MIT · [INEMA.CLUB](https://inema.club)
+Licencia MIT · [ARCKHÉ AI](https://arckhe)

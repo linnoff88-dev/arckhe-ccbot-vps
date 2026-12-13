@@ -2,16 +2,17 @@
 
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install inemaccbot directly on your VPS without Docker</title>
-<meta name="description" content="A free kit from INEMA. One installer sets up the Telegram bot and video engines directly on your rented server without Docker. The bot uses Codex or Claude from your subscription to handle requests.">
+<meta name="description" content="A free kit from ARCKHÉ AI. One installer sets up the Telegram bot and video engines directly on your rented server without Docker. The bot uses Codex or Claude from your subscription to handle requests.">
 <meta property="og:title" content="Install inemaccbot directly on your VPS without Docker">
-<meta property="og:description" content="Request videos through Telegram while your computer is off. One installer, no Docker. The kit is free at inema.club.">
-<meta property="og:image" content="https://inematds.github.io/inemaccbot-vps/guia/assets/banner-en.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/inemaccbot-vps/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/inemaccbot-vps/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/inemaccbot-vps/guia/es/">
+<meta property="og:description" content="Request videos through Telegram while your computer is off. One installer, no Docker. The kit is free at arckhe.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,19 +20,19 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      
-    --amb-t:#FACC15;                      
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1;
+    --fill:#6C67BD; --tinta:#0a0a14;      
+    --amb-t:#6C67BD;                      
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309;
+    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   *{box-sizing:border-box}
@@ -41,7 +42,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -53,7 +54,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .lang{display:inline-flex;gap:2px}
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
@@ -62,11 +63,11 @@
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
   .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -159,7 +160,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -196,7 +197,7 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
@@ -278,12 +279,12 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  
-  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
   .h-top{grid-area:top}.h-bot{grid-area:bot}
   .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -367,7 +368,7 @@
     .tabela td:last-child{color:var(--txt);font-weight:600}
   }
 #dentro .tabela th{white-space:normal;overflow-wrap:anywhere}
-.tabela th.grupo{background:rgba(250,204,21,.12);color:#FACC15;text-align:left;font-family:Sora,sans-serif}
+.tabela th.grupo{background:rgba(250,204,21,.12);color:#6C67BD;text-align:left;font-family:Sora,sans-serif}
 
   
   .hero .manchete{font-size:clamp(1.55rem,2.55vw,2.05rem);line-height:1.16;margin-top:14px}
@@ -385,9 +386,7 @@
 
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Sections">
     <a href="#jeitos">What gets installed</a><a href="#dentro">Commands</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Test results</a>
@@ -422,7 +421,7 @@
 
 <main><section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">In one sentence</p>
-  <p class="frase"><strong>You install inemaccbot, INEMA's video bot, directly on a rented server. Then you can request videos through Telegram even when your computer is off.</strong></p>
+  <p class="frase"><strong>You install inemaccbot, ARCKHÉ AI's video bot, directly on a rented server. Then you can request videos through Telegram even when your computer is off.</strong></p>
   <p class="kicker-s">What is a VPS?</p>
   <p>A VPS is a computer you rent by the month. It stays on all the time in a data center. You never see the machine. You access it over the internet. It's like renting a kitchen that never closes instead of cooking at home.</p>
   <p>The kit puts three things on that computer:</p>
@@ -443,7 +442,7 @@
     <article class="pub"><img src="../assets/quem-tecnico.jpg" alt="Technician rests her hand on a small server" loading="lazy" width="760" height="506">
       <h3>You manage the server</h3>
       <p>You want to see each part of the bot separately, keep memory use capped, and start or stop things with a simple command.</p>
-      <p class="usa">Use: <b>the installer and the <code>inema-vps</code> command</b></p></article>
+      <p class="usa">Use: <b>the installer and the <code>arckhe-vps</code> command</b></p></article>
   </div>
 </div></section><section id="passos"><div class="wrap">
   <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="From an empty server to a running bot: clone, install, sign in to Codex, get the bot token, pair, and turn on the rest" loading="lazy" width="1400" height="788"></figure>
@@ -507,10 +506,10 @@
       <p class="num">Part 1</p>
       <h3>The request bot</h3>
       <p class="bom">Request videos from your phone.</p>
-      <p>It's inemaccbot, the same bot INEMA uses. It receives your message, saves it in the queue, starts the right engine, and sends back the link. The link opens on devices on your private network. To set it up, install Tailscale on your phone and server. It's an app that connects only your own devices to each other. AI helps with this step. Updates to the bot apply here too, because there's no separate copy.</p>
+      <p>It's inemaccbot, the same bot ARCKHÉ AI uses. It receives your message, saves it in the queue, starts the right engine, and sends back the link. The link opens on devices on your private network. To set it up, install Tailscale on your phone and server. It's an app that connects only your own devices to each other. AI helps with this step. Updates to the bot apply here too, because there's no separate copy.</p>
       <p class="analogia"><b>Think of a restaurant.</b> The waiter takes your order, the kitchen prepares it, and the dish goes to the right table.</p>
       <ul class="chips"><li>requests through Telegram</li><li>queue survives restarts</li></ul>
-      <p class="origem">It comes from <a href="https://github.com/inematds/inemaccbot" target="_blank" rel="noopener">inemaccbot</a> (open source).</p>
+      <p class="origem">It comes from <a href="https://github.com/linnoff88-dev/inemaccbot" target="_blank" rel="noopener">inemaccbot</a> (open source).</p>
       </div>
     </article>
     <article class="jeito-l">
@@ -535,7 +534,7 @@
       <p>Some engines were built for a computer with a graphics card. On the server, the kit swaps out only the parts that need one. Codex makes the image, HeyGen makes the avatar, and Groq, a pay-per-use service, can provide the transcript.</p>
       <p class="analogia"><b>Think of a travel plug adapter.</b> You use the same device. Only the way it plugs in changes.</p>
       <ul class="chips"><li>images from Codex</li><li>one video assembled at a time</li></ul>
-      <p class="origem">They come from INEMA's open-source projects and are used as is.</p>
+      <p class="origem">They come from ARCKHÉ AI's open-source projects and are used as is.</p>
       </div>
     </article>
     <article class="jeito-l">
@@ -560,7 +559,7 @@
       <p>There are 31 routines in three groups: weather, radar (videos on finance, soccer, accounting, health, and law), and production, which finishes the reels you request through the bot. Each routine runs only if you turn it on.</p>
       <p class="analogia"><b>Think of the timer on a coffee maker.</b> It only works if you set it the day before.</p>
       <ul class="chips"><li>31 routines</li><li>3 groups</li><li>all off by default</li></ul>
-      <p class="origem">They come from <a href="https://github.com/inematds/eventosextremospub" target="_blank" rel="noopener">eventosextremospub</a>, finviral, futviral, contaviral, saudeviral, and advviral.</p>
+      <p class="origem">They come from <a href="https://github.com/linnoff88-dev/eventosextremospub" target="_blank" rel="noopener">eventosextremospub</a>, finviral, futviral, contaviral, saudeviral, and advviral.</p>
       </div>
     </article>
   </div>
@@ -577,7 +576,7 @@
     </tbody>
   </table>
   </div>
-  <p class="mut">Docker puts the program and everything it needs in a self-contained box. If that suits your setup, see the <a href="https://inematds.github.io/inemaccbot-vps-docker/guia/en/" target="_blank" rel="noopener">guide to the kit with Docker</a>.</p>
+  <p class="mut">Docker puts the program and everything it needs in a self-contained box. If that suits your setup, see the <a href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/" target="_blank" rel="noopener">guide to the kit with Docker</a>.</p>
 </div></section><section id="dentro"><div class="wrap">
   <p class="kicker">Commands</p>
   <h2>What you can ask for and what's left out</h2>
@@ -586,12 +585,12 @@
     <table class="tabela">
       <thead><tr><th>Command</th><th>What it does</th><th>What needs to be enabled</th></tr></thead>
       <tbody>
-        <tr><th data-l="Command"><code>/promoavatar</code></th><td data-l="What it does">Turns one sentence into copy for several audiences. You approve the copy. This setup can't assemble the final reel yet. <a href="https://inematds.github.io/promoavatar/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar</td></tr>
-        <tr><th data-l="Command"><code>/explicavideo</code></th><td data-l="What it does">Turns a topic into an explainer video. <a href="https://inematds.github.io/explicavideos/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar and transcription</td></tr>
-        <tr><th data-l="Command"><code>/rtex</code></th><td data-l="What it does">Turns a topic into a reel that asks viewers what they think. <a href="https://inematds.github.io/rtex/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar, transcription, and the production schedule</td></tr>
-        <tr><th data-l="Command"><code>/r7ex</code></th><td data-l="What it does">Turns a topic into a reel in 7 steps. <a href="https://inematds.github.io/r7ex/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar, transcription, and the production schedule</td></tr>
-        <tr><th data-l="Command"><code>/refazvideo</code></th><td data-l="What it does">Turns a reference video into a new video in Portuguese. YouTube often blocks rented servers. If that happens, the request stops at the download step. <a href="https://inematds.github.io/refazvideo/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar and transcription</td></tr>
-        <tr><th data-l="Command"><code>/content2video</code></th><td data-l="What it does">Turns a link to a page or article into a narrated video about a minute long, with no avatar. Creating it with Codex hasn't been tested on a rented server yet and may fail. <a href="https://inematds.github.io/content2video/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">Codex login, even with Claude turned on</td></tr>
+        <tr><th data-l="Command"><code>/promoavatar</code></th><td data-l="What it does">Turns one sentence into copy for several audiences. You approve the copy. This setup can't assemble the final reel yet. <a href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar</td></tr>
+        <tr><th data-l="Command"><code>/explicavideo</code></th><td data-l="What it does">Turns a topic into an explainer video. <a href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar and transcription</td></tr>
+        <tr><th data-l="Command"><code>/rtex</code></th><td data-l="What it does">Turns a topic into a reel that asks viewers what they think. <a href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar, transcription, and the production schedule</td></tr>
+        <tr><th data-l="Command"><code>/r7ex</code></th><td data-l="What it does">Turns a topic into a reel in 7 steps. <a href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar, transcription, and the production schedule</td></tr>
+        <tr><th data-l="Command"><code>/refazvideo</code></th><td data-l="What it does">Turns a reference video into a new video in Portuguese. YouTube often blocks rented servers. If that happens, the request stops at the download step. <a href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">avatar and transcription</td></tr>
+        <tr><th data-l="Command"><code>/content2video</code></th><td data-l="What it does">Turns a link to a page or article into a narrated video about a minute long, with no avatar. Creating it with Codex hasn't been tested on a rented server yet and may fail. <a href="https://linnoff88-dev.github.io/arckhe-inemaccbot-vps/guia/en/" target="_blank" rel="noopener">guide</a></td><td data-l="Requires">Codex login, even with Claude turned on</td></tr>
         <tr><th data-l="Command"><code>/transcrever</code></th><td data-l="What it does">Turns a link or a video or audio file into text. YouTube links have the same limitation as refazvideo.</td><td data-l="Requires">transcription; the command only appears in the bot once this is on</td></tr>
       </tbody>
     </table>
@@ -600,7 +599,7 @@
   <p>The bot has other commands that are missing from this setup:</p>
   <ul class="lista">
     <li><div><strong>Require a graphics card:</strong><span>dublar, promoavatar3, musicavideo, and rtexjp.</span></div></li>
-    <li><div><strong>Require components outside the kit:</strong><span>explicativo, curso, demo, reel, reelpromo, and reelinematds.</span></div></li>
+    <li><div><strong>Require components outside the kit:</strong><span>explicativo, curso, demo, reel, reelpromo, and reellinnoff88-dev.</span></div></li>
     <li><div><strong>Use other services:</strong><span>historia, imagem, and analisevideo.</span></div></li>
     <li><div><strong>Still awaiting integration:</strong><span>otimizevideo.</span></div></li>
   </ul>
@@ -682,9 +681,9 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
     </div>
-<pre id="pedidoTxt">Read the README, DECISOES.md, and instalar.sh in the repository at https://github.com/inematds/inemaccbot-vps. It installs inemaccbot and the video engines directly on a VPS without Docker. I want to install it on my server.
+<pre id="pedidoTxt">Read the README, DECISOES.md, and instalar.sh in the repository at https://github.com/linnoff88-dev/arckhe-inemaccbot-vps. It installs inemaccbot and the video engines directly on a VPS without Docker. I want to install it on my server.
 
-Before changing anything, check these details with me. Which server is it, and how do you access it? Is it running Ubuntu 24.04+ or Debian 13+? How many processors does it have, and how much memory and free disk space does it have? What's already running on it? If other important systems are running on the server, recommend the Docker version (https://github.com/inematds/inemaccbot-vps-docker) and wait for my decision. If I don't have a server yet, explain how to choose one.
+Before changing anything, check these details with me. Which server is it, and how do you access it? Is it running Ubuntu 24.04+ or Debian 13+? How many processors does it have, and how much memory and free disk space does it have? What's already running on it? If other important systems are running on the server, recommend the Docker version (https://github.com/linnoff88-dev/arckhe-inemaccbot-vps-docker) and wait for my decision. If I don't have a server yet, explain how to choose one.
 
 Show me in plain language what will be installed and wait for my OK. Then follow the steps in the README in order. Stop and tell me when it's my turn to sign in to Codex, provide the token for the new Telegram bot, or send /ping to the bot so I become the owner. Never show passwords, tokens, or keys in the chat or save them outside the files specified in the README.
 
@@ -697,8 +696,8 @@ At the end, list separately what was installed, what's enabled, what was tested,
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
     <div class="bloco"><h3>Just want to see how it works without installing it?</h3><p class="mut">The three animations and the tables above explain everything. There's no online version. The bot runs on your server.</p></div>
-    <div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit is free and available on GitHub at <a href="https://github.com/inematds/inemaccbot-vps" target="_blank" rel="noopener">github.com/inematds/inemaccbot-vps</a>.</p></div>
-    <div class="bloco"><h3>Are you technical?</h3><p class="mut">The <a href="https://github.com/inematds/inemaccbot-vps/blob/main/README.en.md" target="_blank" rel="noopener">README</a> has the commands and walks you through the whole process. To rebuild it from scratch, use the <a href="https://github.com/inematds/inemaccbot-vps/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+    <div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit is free and available on GitHub at <a href="https://github.com/linnoff88-dev/arckhe-inemaccbot-vps" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-inemaccbot-vps</a>.</p></div>
+    <div class="bloco"><h3>Are you technical?</h3><p class="mut">The <a href="https://github.com/linnoff88-dev/arckhe-inemaccbot-vps/blob/main/README.en.md" target="_blank" rel="noopener">README</a> has the commands and walks you through the whole process. To rebuild it from scratch, use the <a href="https://github.com/linnoff88-dev/arckhe-inemaccbot-vps/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
   </div>
 </div></div></section><section id="video"><div class="wrap">
   <p class="kicker">Video</p>
@@ -728,15 +727,15 @@ At the end, list separately what was installed, what's enabled, what was tested,
   </div>
 </div></div></section><section class="fecho"><div class="wrap">
   <h2>Would you let a server make your videos while you sleep?</h2>
-  <p>The kit is free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
+  <p>The kit is free at <a href="https://arckhe" target="_blank" rel="noopener">arckhe</a>, right on the web.</p>
   <div class="cta"><a class="btn" href="#comecar">Go to the prompt</a></div>
 </div></section>
 
 </main><footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>inemaccbot-vps · INEMA kit</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/inemaccbot-vps" target="_blank" rel="noopener">GitHub</a>
+    <span>inemaccbot-vps · ARCKHÉ AI kit</span>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-inemaccbot-vps" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Light theme</button>
 </div></footer>
